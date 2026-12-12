@@ -18,6 +18,21 @@
       "groupName": "{{{depName}}} package manager",
       "rangeStrategy": "pin",
       "separateMajorMinor": true
+    },
+    {
+      "matchManagers": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "engines"
+      ],
+      "matchDepNames": [
+        "npm",
+        "pnpm",
+        "yarn"
+      ],
+      "groupName": "{{{depName}}} package manager",
+      "separateMajorMinor": true
     }
   ]
 }
