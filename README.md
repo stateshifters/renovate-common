@@ -101,6 +101,27 @@ you review the version PR and verify the download before merging.
 
 See [Renovate's built-in annotation formats](https://docs.renovatebot.com/presets-customManagers/).
 
+### Declare Ubuntu APT package versions
+
+Use `custom.ubuntu-launchpad` from the default preset to update exact Ubuntu
+package pins using Launchpad's binary publication dates. Set `registryUrl` to
+a `getPublishedBinaries` query for the exact binary name, Ubuntu series,
+architecture, pocket and component used by APT. For example, Ubuntu 24.04 ARM64
+installs `docker-compose-v2` from the `universe` component of `noble-updates`.
+
+```sh
+# renovate: datasource=custom.ubuntu-launchpad depName=docker-compose-v2 registryUrl=https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedBinaries&binary_name=docker-compose-v2&exact_match=true&distro_arch_series=https://api.launchpad.net/1.0/ubuntu/noble/arm64&pocket=Updates&component_name=universe&status=Published
+DOCKER_COMPOSE_VERSION='2.40.3+ds1-0ubuntu1~24.04.1'
+```
+
+Use the complete Debian version in the APT install command, including any epoch
+or Ubuntu revision. Regular updates require a publication timestamp at least
+seven days old. See the [Launchpad query parameters](https://api.launchpad.net/1.0.html#archive-getPublishedBinaries).
+
+If the live archive drops your pinned version before its replacement is eligible,
+use an [Ubuntu archive snapshot](https://ubuntu.com/server/docs/how-to/software/snapshot-service/)
+that contains the pinned version.
+
 ### Declare Terraform and TFLint versions
 
 In `.tf` or `.tofu` files, use literal provider and registry module sources and
@@ -154,8 +175,8 @@ The Biome group normally waits for 2 eligible updates, so a lone schema update
 can wait. Major Go module updates require approval in the dependency dashboard.
 
 Regular updates must pass a seven-day release age check. A missing timestamp
-can keep an update pending indefinitely. Debian packages and container images
-can proceed without a timestamp, and the wait applies when one is available.
+can keep an update pending indefinitely. Dependencies using the native `deb`
+or `docker` datasource can proceed without a timestamp.
 The preset also waives the age check for pins outside PyPI. Renovate bypasses
 the wait for security updates. See [Renovate's release age checks](https://docs.renovatebot.com/key-concepts/minimum-release-age/).
 

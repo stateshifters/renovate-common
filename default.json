@@ -55,6 +55,7 @@
     "github>stateshifters/renovate-common:stylelint",
     "github>stateshifters/renovate-common:testing",
     "github>stateshifters/renovate-common:terraform",
+    "github>stateshifters/renovate-common:ubuntu-launchpad",
     "github>stateshifters/renovate-common:vite",
     "github>stateshifters/renovate-common:webpack",
     ":rebaseStalePrs",
@@ -65,9 +66,9 @@
       "customType": "regex",
       "managerFilePatterns": ["/.*/"],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>[a-zA-Z0-9-._]+) depName=(?<depName>[^\\s]+)(?: (?:lookupName|packageName)=(?<packageName>[^\\s]+))?(?: versioning=(?<versioning>[^\\s]+))?(?: extractVersion=(?<extractVersion>[^\\s]+))?(?: registryUrl=(?<registryUrl>[^\\s]+))?\\r?\\n(?:export[ \\t]+)?[A-Za-z0-9_]+_VERSION[ \\t]*[:?]?=[ \\t]*(?<currentValue>[A-Za-z0-9][A-Za-z0-9._+:/-]*)[ \\t]*(?:\\r?\\n|$)",
-        "# renovate: datasource=(?<datasource>[a-zA-Z0-9-._]+) depName=(?<depName>[^\\s]+)(?: (?:lookupName|packageName)=(?<packageName>[^\\s]+))?(?: versioning=(?<versioning>[^\\s]+))?(?: extractVersion=(?<extractVersion>[^\\s]+))?(?: registryUrl=(?<registryUrl>[^\\s]+))?\\r?\\n(?:export[ \\t]+)?[A-Za-z0-9_]+_VERSION[ \\t]*[:?]?=[ \\t]*\\\"(?<currentValue>[A-Za-z0-9][A-Za-z0-9._+:/-]*)\\\"[ \\t]*(?:\\r?\\n|$)",
-        "# renovate: datasource=(?<datasource>[a-zA-Z0-9-._]+) depName=(?<depName>[^\\s]+)(?: (?:lookupName|packageName)=(?<packageName>[^\\s]+))?(?: versioning=(?<versioning>[^\\s]+))?(?: extractVersion=(?<extractVersion>[^\\s]+))?(?: registryUrl=(?<registryUrl>[^\\s]+))?\\r?\\n(?:export[ \\t]+)?[A-Za-z0-9_]+_VERSION[ \\t]*[:?]?=[ \\t]*'(?<currentValue>[A-Za-z0-9][A-Za-z0-9._+:/-]*)'[ \\t]*(?:\\r?\\n|$)"
+        "# renovate: datasource=(?<datasource>[a-zA-Z0-9-._]+) depName=(?<depName>[^\\s]+)(?: (?:lookupName|packageName)=(?<packageName>[^\\s]+))?(?: versioning=(?<versioning>[^\\s]+))?(?: extractVersion=(?<extractVersion>[^\\s]+))?(?: registryUrl=(?<registryUrl>[^\\s]+))?\\r?\\n(?:export[ \\t]+)?[A-Za-z0-9_]+_VERSION[ \\t]*[:?]?=[ \\t]*(?<currentValue>[A-Za-z0-9][A-Za-z0-9._+:/~-]*)[ \\t]*(?:\\r?\\n|$)",
+        "# renovate: datasource=(?<datasource>[a-zA-Z0-9-._]+) depName=(?<depName>[^\\s]+)(?: (?:lookupName|packageName)=(?<packageName>[^\\s]+))?(?: versioning=(?<versioning>[^\\s]+))?(?: extractVersion=(?<extractVersion>[^\\s]+))?(?: registryUrl=(?<registryUrl>[^\\s]+))?\\r?\\n(?:export[ \\t]+)?[A-Za-z0-9_]+_VERSION[ \\t]*[:?]?=[ \\t]*\\\"(?<currentValue>[A-Za-z0-9][A-Za-z0-9._+:/~-]*)\\\"[ \\t]*(?:\\r?\\n|$)",
+        "# renovate: datasource=(?<datasource>[a-zA-Z0-9-._]+) depName=(?<depName>[^\\s]+)(?: (?:lookupName|packageName)=(?<packageName>[^\\s]+))?(?: versioning=(?<versioning>[^\\s]+))?(?: extractVersion=(?<extractVersion>[^\\s]+))?(?: registryUrl=(?<registryUrl>[^\\s]+))?\\r?\\n(?:export[ \\t]+)?[A-Za-z0-9_]+_VERSION[ \\t]*[:?]?=[ \\t]*'(?<currentValue>[A-Za-z0-9][A-Za-z0-9._+:/~-]*)'[ \\t]*(?:\\r?\\n|$)"
       ]
     }
   ],

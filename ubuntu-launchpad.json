@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Use Launchpad publication dates for Ubuntu binary packages",
+  "customDatasources": {
+    "ubuntu-launchpad": {
+      "transformTemplates": [
+        "{\"releases\": [entries[status = 'Published' and $type(date_published) = 'string'].{\"version\": binary_package_version, \"releaseTimestamp\": date_published}]}"
+      ]
+    }
+  },
+  "packageRules": [
+    {
+      "matchDatasources": ["custom.ubuntu-launchpad"],
+      "versioning": "deb",
+      "minimumReleaseAge": "7d",
+      "minimumReleaseAgeBehaviour": "timestamp-required",
+      "internalChecksFilter": "strict"
+    },
+    {
+      "description": "Require manual merging for Ubuntu packages with a zero upstream major",
+      "matchDatasources": ["custom.ubuntu-launchpad"],
+      "matchCurrentVersion": "/^(?:[0-9]+:0+(?:[^0-9]|$)|0+(?:[^0-9:]|$))/",
+      "automerge": false
+    }
+  ]
+}
